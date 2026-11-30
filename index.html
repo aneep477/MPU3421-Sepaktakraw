@@ -1532,7 +1532,15 @@
         tbody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding:15px;">Tiada data pelajar dijumpai.</td></tr>';
         return;
       }
-      tbody.innerHTML = data.map((p, idx) => {
+      // Terima kedua-dua nama kunci: h2/h5 atau hpp2/hpp5 (ikut respon GS)
+      const norm = o => ({
+        h2: o.h2 ?? o.hpp2,
+        h5: o.h5 ?? o.hpp5,
+        jumlah: o.jumlah,
+        wujud: o.wujud
+      });
+      tbody.innerHTML = data.map((raw, idx) => {
+        const p = { ...raw, p1: norm(raw.p1), p2: norm(raw.p2) };
         const h2 = purataDuaPenilai(p.p1.h2, p.p2.h2);
         const h5 = purataDuaPenilai(p.p1.h5, p.p2.h5);
         const sim = purataDuaPenilai(p.p1.jumlah, p.p2.jumlah);
